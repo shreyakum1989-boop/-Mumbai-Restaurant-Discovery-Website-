@@ -1,0 +1,383 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --fire:#D94F1E;--fire-lt:#FFF0EB;--fire-mid:#F07A55;
+  --gold:#C9860A;--gold-lt:#FEF4E0;
+  --green:#2A7A3B;--green-lt:#EAF5EC;
+  --card:var(--color-background-primary);
+  --muted:var(--color-text-secondary);
+  --border:var(--color-border-tertiary);
+  --bg:var(--color-background-tertiary);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg)}
+
+.hero{position:relative;width:100%;height:380px;overflow:hidden;background:#120600}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:0.5}
+.hero-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem}
+
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);
+  border:0.5px solid rgba(255,255,255,0.3);border-radius:50px;
+  padding:5px 14px;font-size:11px;color:#fff;margin-bottom:14px;font-weight:500}
+.pulse{width:8px;height:8px;border-radius:50%;background:#4CAF50;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero h1{font-family:'Fraunces',serif;font-size:2.5rem;color:#fff;text-align:center;line-height:1.1;margin-bottom:6px}
+.hero h1 em{color:#F4845F;font-style:normal}
+.hero p{color:rgba(255,255,255,0.7);font-size:13px;margin-bottom:18px;text-align:center}
+
+.search-wrap{width:100%;max-width:560px}
+.search-row{display:flex;background:#fff;border-radius:50px;overflow:hidden;border:2px solid rgba(255,255,255,0.3)}
+.search-row input{flex:1;border:none;outline:none;padding:13px 20px;font-size:14px;color:#222;font-family:'DM Sans',sans-serif;background:transparent}
+.loc-btn{padding:0 16px;font-size:12px;color:var(--fire);border:none;background:transparent;cursor:pointer;border-right:0.5px solid #eee;white-space:nowrap;font-weight:500}
+.search-btn{background:var(--fire);color:#fff;border:none;padding:13px 22px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap}
+.quick-tags{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+.qtag{padding:4px 12px;border-radius:50px;background:rgba(255,255,255,0.15);color:#fff;font-size:11px;cursor:pointer;border:0.5px solid rgba(255,255,255,0.25);transition:background 0.2s}
+.qtag:hover{background:rgba(255,255,255,0.28)}
+
+.trust-strip{display:flex;justify-content:center;gap:0;background:var(--card);border-bottom:0.5px solid var(--border)}
+.trust-item{flex:1;max-width:180px;text-align:center;padding:14px 8px;border-right:0.5px solid var(--border)}
+.trust-item:last-child{border-right:none}
+.trust-num{font-size:1.2rem;font-weight:500;color:var(--fire)}
+.trust-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-top:2px}
+
+.flash-bar{background:#FEF4E0;border-bottom:0.5px solid #F4D47A;padding:9px 1rem;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.flash-tag{background:#C9860A;color:#fff;font-size:10px;padding:2px 9px;border-radius:50px;font-weight:600}
+.flash-text{font-size:12px;color:#7A5000;font-weight:500}
+.flash-timer{font-size:12px;color:#C9860A;font-weight:600}
+
+.wrap{max-width:900px;margin:0 auto;padding:0 1rem}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:1.6rem 0 1rem}
+.sec-title{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--color-text-primary)}
+.sec-link{font-size:12px;color:var(--fire);cursor:pointer;font-weight:500}
+
+.mood-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:0.5rem}
+.mood-card{border:0.5px solid var(--border);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:transform 0.15s}
+.mood-card:hover{transform:translateY(-2px)}
+.mood-img{height:68px;overflow:hidden}
+.mood-img img{width:100%;height:100%;object-fit:cover}
+.mood-lbl{padding:6px 8px;font-size:11px;font-weight:500;color:var(--color-text-primary);background:var(--card);text-align:center}
+
+.spin-wrap{background:var(--card);border:0.5px solid var(--border);border-radius:var(--border-radius-lg);padding:1.2rem;margin-bottom:1rem}
+.spin-inner{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.spin-left{flex:1;min-width:180px}
+.spin-title{font-weight:500;font-size:15px;color:var(--color-text-primary);margin-bottom:4px}
+.spin-sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.spin-btn{background:var(--fire);color:#fff;border:none;padding:9px 20px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.15s}
+.spin-btn:hover{opacity:0.85}
+.spin-result{flex:1;min-width:160px;border:0.5px solid var(--border);border-radius:var(--border-radius-lg);overflow:hidden;display:none}
+.spin-result.show{display:block}
+.spin-result img{width:100%;height:90px;object-fit:cover}
+.spin-result-body{padding:8px 10px;background:var(--card)}
+.spin-result-name{font-weight:500;font-size:13px;color:var(--color-text-primary)}
+.spin-result-sub{font-size:11px;color:var(--muted)}
+
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.deal-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--border-radius-lg);overflow:hidden}
+.deal-img-wrap{position:relative;height:160px}
+.deal-img-wrap img{width:100%;height:100%;object-fit:cover}
+.d-badge{position:absolute;top:10px;left:10px;background:var(--fire);color:#fff;font-size:10px;padding:3px 10px;border-radius:50px;font-weight:600}
+.d-fav{position:absolute;top:10px;right:10px;width:28px;height:28px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;border:none}
+.d-fav.liked{background:#FFEBEB}
+.deal-body{padding:12px 14px}
+.d-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:3px}
+.d-name{font-weight:500;font-size:14px;color:var(--color-text-primary)}
+.d-rating{display:flex;align-items:center;gap:3px;background:var(--green);color:#fff;font-size:10px;font-weight:600;padding:2px 7px;border-radius:5px}
+.d-meta{font-size:11px;color:var(--muted);margin-bottom:7px}
+.d-offer{background:var(--gold-lt);border:0.5px solid #F4D47A;border-radius:6px;padding:5px 10px;font-size:11px;color:#7A5000;font-weight:500;margin-bottom:10px}
+.d-footer{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:0.5px solid var(--border)}
+.d-price{font-size:12px;color:var(--muted)}
+.d-price b{color:var(--color-text-primary);font-weight:500}
+.bk{background:var(--fire);color:#fff;border:none;padding:6px 14px;border-radius:50px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+.loyalty-bar{background:var(--card);border:0.5px solid var(--border);border-radius:var(--border-radius-lg);padding:1.2rem;margin-bottom:1rem}
+.loy-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.loy-title{font-weight:500;font-size:14px;color:var(--color-text-primary)}
+.loy-pts{font-size:12px;color:var(--gold);font-weight:500}
+.progress-track{background:var(--bg);border-radius:50px;height:8px;overflow:hidden;margin-bottom:6px}
+.progress-fill{height:100%;background:var(--fire);border-radius:50px;transition:width 0.4s}
+.loy-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.loy-rewards{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.reward{display:flex;align-items:center;gap:6px;background:var(--bg);border:0.5px solid var(--border);border-radius:var(--border-radius-md);padding:6px 10px;font-size:11px;color:var(--muted)}
+.reward.unlocked{background:var(--green-lt);border-color:#A3D6AB;color:#1A5C28}
+.reward-dot{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.reward.unlocked .reward-dot{background:var(--green)}
+
+.reviews-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-bottom:1rem}
+.review-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--border-radius-lg);padding:14px}
+.rev-top{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.rev-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.rev-name{font-weight:500;font-size:13px;color:var(--color-text-primary)}
+.rev-stars{font-size:11px;color:#E8A020}
+.rev-text{font-size:12px;color:var(--muted);line-height:1.55}
+.rev-dish{margin-top:6px;font-size:10px;color:var(--fire);font-weight:500}
+
+.app-banner{background:var(--card);border:0.5px solid var(--border);border-radius:var(--border-radius-lg);padding:1.4rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.app-txt{flex:1;min-width:160px}
+.app-txt h3{font-family:'Fraunces',serif;font-size:1.1rem;color:var(--color-text-primary);margin-bottom:5px}
+.app-txt p{font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.app-btns{display:flex;gap:8px;flex-wrap:wrap}
+.app-dl{display:flex;align-items:center;gap:8px;background:var(--color-text-primary);color:var(--card);border-radius:var(--border-radius-md);padding:8px 14px;font-size:11px;font-weight:500;cursor:pointer}
+.app-phone{width:90px;border-radius:var(--border-radius-lg);overflow:hidden;flex-shrink:0}
+.app-phone img{width:100%;display:block}
+
+.refer-box{background:var(--fire-lt);border:0.5px solid #F4C3AC;border-radius:var(--border-radius-lg);padding:1.2rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:1.5rem}
+.refer-txt h4{font-weight:500;font-size:14px;color:#7A2C0A;margin-bottom:3px}
+.refer-txt p{font-size:12px;color:#A03C15}
+.ref-code{display:flex;align-items:center;gap:8px}
+.code-box{background:#fff;border:0.5px solid #F4C3AC;border-radius:var(--border-radius-md);padding:7px 14px;font-size:13px;font-weight:500;color:var(--fire);letter-spacing:1px}
+.copy-btn{background:var(--fire);color:#fff;border:none;padding:7px 14px;border-radius:var(--border-radius-md);font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif}
+
+.footer-strip{background:var(--card);border-top:0.5px solid var(--border);padding:1.2rem 1rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.f-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.f-dot{width:8px;height:8px;border-radius:50%}
+</style>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt="Mumbai dining" />
+  <div class="hero-inner">
+    <div class="live-pill"><div class="pulse"></div>Live orders happening now</div>
+    <h1>Taste <em>Mumbai</em>,<br>Delivered Fast</h1>
+    <p>Book a table, order in, or grab a deal — all in one place</p>
+    <div class="search-wrap">
+      <div class="search-row">
+        <button class="loc-btn">&#9679; Bandra</button>
+        <input type="text" id="si" placeholder="Search dish, restaurant or area..." />
+        <button class="search-btn">Find Food</button>
+      </div>
+      <div class="quick-tags">
+        <span class="qtag">Biryani</span>
+        <span class="qtag">Pizza</span>
+        <span class="qtag">Thali</span>
+        <span class="qtag">Dosa</span>
+        <span class="qtag">Sushi</span>
+        <span class="qtag">Chaat</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-item"><div class="trust-num">30 min</div><div class="trust-lbl">Avg Delivery</div></div>
+  <div class="trust-item"><div class="trust-num">12K+</div><div class="trust-lbl">Restaurants</div></div>
+  <div class="trust-item"><div class="trust-num">&#8377;0</div><div class="trust-lbl">Booking Fee</div></div>
+  <div class="trust-item"><div class="trust-num">4.8 &#9733;</div><div class="trust-lbl">App Rating</div></div>
+</div>
+
+<div class="flash-bar">
+  <span class="flash-tag">FLASH DEAL</span>
+  <span class="flash-text">50% off your first 3 orders — today only!</span>
+  <span class="flash-timer" id="timer">Ends in 02:47:13</span>
+</div>
+
+<div class="wrap">
+  <div class="sec-head"><span class="sec-title">What's your mood?</span><span class="sec-link">See all</span></div>
+  <div class="mood-grid">
+    <div class="mood-card"><div class="mood-img"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=300&q=75" alt="Comfort food"/></div><div class="mood-lbl">Comfort food</div></div>
+    <div class="mood-card"><div class="mood-img"><img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=300&q=75" alt="Romantic"/></div><div class="mood-lbl">Date night</div></div>
+    <div class="mood-card"><div class="mood-img"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=75" alt="Quick lunch"/></div><div class="mood-lbl">Quick lunch</div></div>
+    <div class="mood-card"><div class="mood-img"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=300&q=75" alt="Party"/></div><div class="mood-lbl">Party table</div></div>
+    <div class="mood-card"><div class="mood-img"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=300&q=75" alt="Healthy"/></div><div class="mood-lbl">Eat healthy</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-head"><span class="sec-title">Can't decide? Let us pick!</span></div>
+  <div class="spin-wrap">
+    <div class="spin-inner">
+      <div class="spin-left">
+        <div class="spin-title">Spin the food wheel</div>
+        <div class="spin-sub">Tell us your vibe and we'll suggest the perfect spot — curated by 50,000+ local foodies.</div>
+        <button class="spin-btn" onclick="spinWheel()">Surprise me &#8594;</button>
+      </div>
+      <div class="spin-result" id="spinResult">
+        <img id="spinImg" src="" alt="restaurant" />
+        <div class="spin-result-body">
+          <div class="spin-result-name" id="spinName"></div>
+          <div class="spin-result-sub" id="spinSub"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-head"><span class="sec-title">Best deals near you</span><span class="sec-link">View all 200+</span></div>
+  <div class="deals-grid">
+
+    <div class="deal-card">
+      <div class="deal-img-wrap">
+        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80" alt="North Indian"/>
+        <div class="d-badge">25% Off</div>
+        <button class="d-fav" onclick="toggleFav(this)">&#9825;</button>
+      </div>
+      <div class="deal-body">
+        <div class="d-row"><div class="d-name">Kabab &amp; Kurry</div><div class="d-rating">&#9733; 4.5</div></div>
+        <div class="d-meta">North Indian · Bandra West · 1.2 km</div>
+        <div class="d-offer">&#127381; 25% off + free naan on orders above &#8377;500</div>
+        <div class="d-footer"><div class="d-price">&#8377;800 <b>for two</b></div><button class="bk">Book Now</button></div>
+      </div>
+    </div>
+
+    <div class="deal-card">
+      <div class="deal-img-wrap">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80" alt="Seafood"/>
+        <div class="d-badge">Free Dessert</div>
+        <button class="d-fav" onclick="toggleFav(this)">&#9825;</button>
+      </div>
+      <div class="deal-body">
+        <div class="d-row"><div class="d-name">Coastal Catch</div><div class="d-rating">&#9733; 4.7</div></div>
+        <div class="d-meta">Seafood · Juhu · 2.4 km</div>
+        <div class="d-offer">&#127381; Free dessert for 2 on weekday bookings</div>
+        <div class="d-footer"><div class="d-price">&#8377;1,400 <b>for two</b></div><button class="bk">Book Now</button></div>
+      </div>
+    </div>
+
+    <div class="deal-card">
+      <div class="deal-img-wrap">
+        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&q=80" alt="Biryani"/>
+        <div class="d-badge">Buy 1 Get 1</div>
+        <button class="d-fav" onclick="toggleFav(this)">&#9825;</button>
+      </div>
+      <div class="deal-body">
+        <div class="d-row"><div class="d-name">Dum Pukht House</div><div class="d-rating" style="background:#E06B00">&#9733; 4.4</div></div>
+        <div class="d-meta">Biryani · Kurla · 1.8 km</div>
+        <div class="d-offer">&#127381; Buy 1 biryani get 1 free — weekends only</div>
+        <div class="d-footer"><div class="d-price">&#8377;600 <b>for two</b></div><button class="bk">Order Now</button></div>
+      </div>
+    </div>
+
+    <div class="deal-card">
+      <div class="deal-img-wrap">
+        <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=500&q=80" alt="Continental"/>
+        <div class="d-badge">15% Off</div>
+        <button class="d-fav" onclick="toggleFav(this)">&#9825;</button>
+      </div>
+      <div class="deal-body">
+        <div class="d-row"><div class="d-name">The Skyline Grill</div><div class="d-rating">&#9733; 4.6</div></div>
+        <div class="d-meta">Continental · Lower Parel · 3.1 km</div>
+        <div class="d-offer">&#127381; 15% off for early dinner (6–8 PM)</div>
+        <div class="d-footer"><div class="d-price">&#8377;2,200 <b>for two</b></div><button class="bk">Book Now</button></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="wrap" style="margin-top:1.6rem">
+  <div class="sec-head"><span class="sec-title">Your rewards</span><span class="sec-link">View history</span></div>
+  <div class="loyalty-bar">
+    <div class="loy-top">
+      <span class="loy-title">FoodiePoints — Gold tier</span>
+      <span class="loy-pts">340 / 500 pts to Platinum</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:68%"></div></div>
+    <div class="loy-labels"><span>0</span><span>250</span><span>500</span></div>
+    <div class="loy-rewards">
+      <div class="reward unlocked"><div class="reward-dot"></div>Free delivery unlocked</div>
+      <div class="reward unlocked"><div class="reward-dot"></div>Priority booking unlocked</div>
+      <div class="reward"><div class="reward-dot"></div>Chef's table access (160 pts away)</div>
+      <div class="reward"><div class="reward-dot"></div>Exclusive tasting events (310 pts away)</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sec-head"><span class="sec-title">What Mumbaikars are saying</span></div>
+  <div class="reviews-row">
+    <div class="review-card">
+      <div class="rev-top">
+        <img class="rev-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=75" alt="Priya"/>
+        <div><div class="rev-name">Priya S.</div><div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>
+      </div>
+      <div class="rev-text">Booked a table for our anniversary and it was flawless. The deal saved us &#8377;800 and the restaurant exceeded expectations!</div>
+      <div class="rev-dish">Coastal Catch · Juhu</div>
+    </div>
+    <div class="review-card">
+      <div class="rev-top">
+        <img class="rev-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=75" alt="Rahul"/>
+        <div><div class="rev-name">Rahul M.</div><div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>
+      </div>
+      <div class="rev-text">The "Surprise me" feature picked Dum Pukht and honestly? Best biryani in Mumbai. Can't believe I'd never been before.</div>
+      <div class="rev-dish">Dum Pukht House · Kurla</div>
+    </div>
+    <div class="review-card">
+      <div class="rev-top">
+        <img class="rev-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&q=75" alt="Meera"/>
+        <div><div class="rev-name">Meera K.</div><div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div></div>
+      </div>
+      <div class="rev-text">Love the loyalty points! Already at Gold tier. Two more orders and I unlock chef's table access. Totally addicted.</div>
+      <div class="rev-dish">Multiple restaurants</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="refer-box">
+    <div class="refer-txt">
+      <h4>Refer friends, earn free meals</h4>
+      <p>Share your code — you both get &#8377;200 off your next order</p>
+    </div>
+    <div class="ref-code">
+      <div class="code-box">MUMBAI200</div>
+      <button class="copy-btn" onclick="this.textContent='Copied!'">Copy</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="app-banner">
+    <div class="app-txt">
+      <h3>Get the app, eat better</h3>
+      <p>Exclusive app-only deals, real-time table availability, live order tracking and push notifications for flash sales.</p>
+      <div class="app-btns">
+        <div class="app-dl">&#11043; App Store</div>
+        <div class="app-dl">&#9654; Google Play</div>
+      </div>
+    </div>
+    <div class="app-phone">
+      <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&q=80" alt="App on phone" style="border-radius:12px"/>
+    </div>
+  </div>
+</div>
+
+<div class="footer-strip">
+  <div class="f-item"><div class="f-dot" style="background:#E23744"></div>Zomato</div>
+  <div class="f-item"><div class="f-dot" style="background:#FF6F00"></div>Swiggy Dineout</div>
+  <div class="f-item"><div class="f-dot" style="background:#D4001A"></div>EazyDiner</div>
+  <div class="f-item"><div class="f-dot" style="background:#00B16A"></div>MagicPin</div>
+  <div class="f-item"><div class="f-dot" style="background:#1877F2"></div>Dineout</div>
+</div>
+
+<script>
+const spins=[
+  {name:"The Skyline Grill",sub:"Continental · Lower Parel",img:"https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=300&q=75"},
+  {name:"Coastal Catch",sub:"Seafood · Juhu",img:"https://images.unsplash.com/photo-1559339352-11d035aa65de?w=300&q=75"},
+  {name:"Dum Pukht House",sub:"Biryani · Kurla",img:"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300&q=75"},
+  {name:"Kabab & Kurry",sub:"North Indian · Bandra",img:"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=300&q=75"},
+  {name:"Udupi Palace",sub:"South Indian · Matunga",img:"https://images.unsplash.com/photo-1630383249896-424e482df921?w=300&q=75"}
+];
+function spinWheel(){
+  const r=spins[Math.floor(Math.random()*spins.length)];
+  const el=document.getElementById('spinResult');
+  document.getElementById('spinImg').src=r.img;
+  document.getElementById('spinName').textContent=r.name;
+  document.getElementById('spinSub').textContent=r.sub;
+  el.classList.add('show');
+}
+function toggleFav(btn){
+  btn.classList.toggle('liked');
+  btn.textContent=btn.classList.contains('liked')?'♥':'♡';
+}
+let secs=9633;
+function tick(){
+  secs--;if(secs<0)secs=9633;
+  const h=Math.floor(secs/3600);
+  const m=Math.floor((secs%3600)/60);
+  const s=secs%60;
+  document.getElementById('timer').textContent=
+    'Ends in '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+setInterval(tick,1000);
+</script>

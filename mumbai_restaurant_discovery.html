@@ -1,0 +1,388 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --saffron:#E8521A;--saffron-light:#FFF0EB;--saffron-mid:#F4845F;
+    --card-bg:var(--color-background-primary);
+    --muted:var(--color-text-secondary);
+    --border:var(--color-border-tertiary);
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--color-background-tertiary)}
+  .hero{
+    position:relative;width:100%;height:340px;overflow:hidden;
+    background:#1a0a00;
+  }
+  .hero img{width:100%;height:100%;object-fit:cover;opacity:0.55}
+  .hero-overlay{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:0 1rem;text-align:center;
+  }
+  .hero-label{font-size:12px;letter-spacing:3px;color:#F4C78A;text-transform:uppercase;margin-bottom:8px;font-weight:500}
+  .hero-title{font-family:'Playfair Display',serif;font-size:2.4rem;color:#fff;line-height:1.15;margin-bottom:18px}
+  .hero-title span{color:#F4845F}
+  .search-bar{
+    display:flex;gap:0;width:100%;max-width:540px;
+    background:#fff;border-radius:50px;overflow:hidden;
+    box-shadow:0 4px 24px rgba(0,0,0,0.25);
+  }
+  .search-bar input{
+    flex:1;border:none;outline:none;padding:12px 20px;
+    font-family:'DM Sans',sans-serif;font-size:14px;color:#222;background:transparent
+  }
+  .search-bar button{
+    background:var(--saffron);color:#fff;border:none;
+    padding:12px 22px;font-size:13px;font-weight:500;cursor:pointer;
+    font-family:'DM Sans',sans-serif;border-radius:0 50px 50px 0
+  }
+  .stats-strip{
+    display:flex;justify-content:center;gap:2.5rem;padding:1.2rem 1rem;
+    background:var(--card-bg);border-bottom:0.5px solid var(--border)
+  }
+  .stat{text-align:center}
+  .stat-num{font-size:1.3rem;font-weight:600;color:var(--saffron)}
+  .stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .section{padding:1.5rem 1rem 0.5rem;max-width:900px;margin:0 auto}
+  .section-title{
+    font-family:'Playfair Display',serif;font-size:1.25rem;
+    color:var(--color-text-primary);margin-bottom:1rem
+  }
+  .cuisine-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .cuisine-scroll::-webkit-scrollbar{display:none}
+  .cuisine-chip{
+    flex-shrink:0;padding:7px 16px;border-radius:50px;
+    font-size:12px;font-weight:500;cursor:pointer;transition:all 0.2s;
+    border:0.5px solid var(--border);background:var(--card-bg);
+    color:var(--color-text-primary)
+  }
+  .cuisine-chip.active,
+  .cuisine-chip:hover{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 auto 1rem;max-width:900px;padding:0 1rem}
+  .filter-btn{
+    padding:6px 14px;border-radius:50px;font-size:12px;border:0.5px solid var(--border);
+    background:var(--card-bg);color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;
+    transition:all 0.2s
+  }
+  .filter-btn.on{background:var(--saffron-light);color:var(--saffron);border-color:var(--saffron-mid)}
+  .cards-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:16px;padding:0 1rem 2rem;max-width:900px;margin:0 auto
+  }
+  .card{
+    background:var(--card-bg);border:0.5px solid var(--border);
+    border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;
+    transition:transform 0.18s,box-shadow 0.18s
+  }
+  .card:hover{transform:translateY(-3px)}
+  .card-img{position:relative;height:170px;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s}
+  .card:hover .card-img img{transform:scale(1.04)}
+  .card-badge{
+    position:absolute;top:10px;left:10px;
+    background:rgba(0,0,0,0.65);color:#fff;
+    font-size:10px;padding:3px 9px;border-radius:50px;font-weight:500
+  }
+  .deal-badge{
+    position:absolute;top:10px;right:10px;
+    background:var(--saffron);color:#fff;
+    font-size:10px;padding:3px 9px;border-radius:50px;font-weight:600
+  }
+  .card-body{padding:12px 14px 14px}
+  .card-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px}
+  .card-name{font-weight:500;font-size:15px;color:var(--color-text-primary)}
+  .rating{
+    display:flex;align-items:center;gap:4px;
+    background:#2A7A3B;color:#fff;
+    font-size:11px;font-weight:600;
+    padding:3px 8px;border-radius:6px
+  }
+  .rating.ok{background:#E06B00}
+  .card-meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+  .card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{
+    font-size:10px;padding:3px 8px;border-radius:50px;
+    border:0.5px solid var(--border);color:var(--muted)
+  }
+  .card-footer{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:10px;border-top:0.5px solid var(--border)
+  }
+  .price{font-size:12px;color:var(--muted)}
+  .price span{color:var(--color-text-primary);font-weight:500}
+  .book-btn{
+    background:var(--saffron);color:#fff;border:none;
+    padding:6px 14px;border-radius:50px;font-size:11px;
+    font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;
+    transition:opacity 0.15s
+  }
+  .book-btn:hover{opacity:0.85}
+  .book-btn.outline{background:transparent;border:0.5px solid var(--saffron);color:var(--saffron)}
+  .featured-banner{
+    max-width:900px;margin:0 auto 1.5rem;padding:0 1rem
+  }
+  .banner-inner{
+    border-radius:var(--border-radius-lg);overflow:hidden;position:relative;height:160px;
+    border:0.5px solid var(--border)
+  }
+  .banner-inner img{width:100%;height:100%;object-fit:cover;opacity:0.7}
+  .banner-text{
+    position:absolute;inset:0;display:flex;flex-direction:column;
+    justify-content:center;padding:1.5rem;background:linear-gradient(90deg,rgba(20,4,0,0.7) 0%,transparent 70%)
+  }
+  .banner-text h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;margin-bottom:6px}
+  .banner-text p{color:#f5d5b0;font-size:12px;margin-bottom:12px}
+  .platform-strip{
+    display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+    padding:1.2rem 1rem 1.8rem;max-width:900px;margin:0 auto
+  }
+  .platform{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card-bg);border:0.5px solid var(--border);
+    border-radius:var(--border-radius-md);padding:10px 16px;font-size:12px;
+    font-weight:500;color:var(--color-text-primary)
+  }
+  .p-dot{width:10px;height:10px;border-radius:50%}
+</style>
+
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80" alt="Mumbai restaurant ambience" />
+  <div class="hero-overlay">
+    <div class="hero-label">Mumbai Food Scene</div>
+    <h1 class="hero-title">Discover <span>Mumbai's</span><br>Best Restaurants</h1>
+    <div class="search-bar">
+      <input type="text" placeholder="Search cuisine, restaurant, or area..." id="searchInput" />
+      <button onclick="filterCards()">Search</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-strip">
+  <div class="stat"><div class="stat-num">12,400+</div><div class="stat-label">Restaurants</div></div>
+  <div class="stat"><div class="stat-num">3.2M+</div><div class="stat-label">Reviews</div></div>
+  <div class="stat"><div class="stat-num">480+</div><div class="stat-label">Cuisines</div></div>
+  <div class="stat"><div class="stat-num">Free</div><div class="stat-label">Reservations</div></div>
+</div>
+
+<div class="section">
+  <p class="section-title">Browse by Cuisine</p>
+  <div class="cuisine-scroll" id="cuisineScroll">
+    <div class="cuisine-chip active" onclick="setCuisine(this,'All')">All</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'North Indian')">North Indian</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'South Indian')">South Indian</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Street Food')">Street Food</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Seafood')">Seafood</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Chinese')">Chinese</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Continental')">Continental</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Biryani')">Biryani</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Pizza')">Pizza</div>
+    <div class="cuisine-chip" onclick="setCuisine(this,'Sushi')">Sushi</div>
+  </div>
+</div>
+
+<div class="filter-row">
+  <button class="filter-btn on" onclick="toggleFilter(this,'Open Now')">Open Now</button>
+  <button class="filter-btn" onclick="toggleFilter(this,'Deals')">Deals &amp; Offers</button>
+  <button class="filter-btn" onclick="toggleFilter(this,'4+')">Rating 4+</button>
+  <button class="filter-btn" onclick="toggleFilter(this,'Outdoor')">Outdoor Seating</button>
+  <button class="filter-btn" onclick="toggleFilter(this,'Veg')">Pure Veg</button>
+  <button class="filter-btn" onclick="toggleFilter(this,'Rooftop')">Rooftop</button>
+  <button class="filter-btn" onclick="toggleFilter(this,'Budget')">Budget Friendly</button>
+</div>
+
+<div class="featured-banner">
+  <div class="banner-inner">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="Fine dining Mumbai" />
+    <div class="banner-text">
+      <h3>Weekend Dining Deals</h3>
+      <p>Up to 30% off at 200+ premium restaurants across Mumbai</p>
+      <button class="book-btn">Explore Deals</button>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0.5rem">
+  <p class="section-title">Top Restaurants Near You</p>
+</div>
+
+<div class="cards-grid" id="cardsGrid">
+
+  <div class="card" data-cuisine="North Indian" data-rating="4.5">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=500&q=80" alt="Butter chicken" />
+      <div class="card-badge">Bandra West</div>
+      <div class="deal-badge">20% Off</div>
+    </div>
+    <div class="card-body">
+      <div class="card-row">
+        <div class="card-name">Kabab &amp; Kurry</div>
+        <div class="rating">&#9733; 4.5</div>
+      </div>
+      <div class="card-meta">North Indian · Mughlai · 1.2 km away</div>
+      <div class="card-tags">
+        <span class="tag">Dine-in</span>
+        <span class="tag">Takeaway</span>
+        <span class="tag">Rooftop</span>
+      </div>
+      <div class="card-footer">
+        <div class="price">&#8377;800 <span>for two</span></div>
+        <button class="book-btn">Book Table</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-cuisine="Seafood" data-rating="4.7">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=500&q=80" alt="Seafood spread" />
+      <div class="card-badge">Juhu</div>
+      <div class="deal-badge">Free Dessert</div>
+    </div>
+    <div class="card-body">
+      <div class="card-row">
+        <div class="card-name">Coastal Catch</div>
+        <div class="rating">&#9733; 4.7</div>
+      </div>
+      <div class="card-meta">Seafood · Coastal · 2.4 km away</div>
+      <div class="card-tags">
+        <span class="tag">Dine-in</span>
+        <span class="tag">Sea View</span>
+      </div>
+      <div class="card-footer">
+        <div class="price">&#8377;1,400 <span>for two</span></div>
+        <button class="book-btn">Book Table</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-cuisine="Street Food" data-rating="4.3">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=500&q=80" alt="Indian street food" />
+      <div class="card-badge">Dadar</div>
+    </div>
+    <div class="card-body">
+      <div class="card-row">
+        <div class="card-name">Chaat &amp; Chai Co.</div>
+        <div class="rating ok">&#9733; 4.3</div>
+      </div>
+      <div class="card-meta">Street Food · Snacks · 0.6 km away</div>
+      <div class="card-tags">
+        <span class="tag">Veg</span>
+        <span class="tag">Casual</span>
+        <span class="tag">Open Late</span>
+      </div>
+      <div class="card-footer">
+        <div class="price">&#8377;200 <span>for two</span></div>
+        <button class="book-btn outline">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-cuisine="Continental" data-rating="4.6">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=500&q=80" alt="Fine dining" />
+      <div class="card-badge">Lower Parel</div>
+      <div class="deal-badge">15% Off</div>
+    </div>
+    <div class="card-body">
+      <div class="card-row">
+        <div class="card-name">The Skyline Grill</div>
+        <div class="rating">&#9733; 4.6</div>
+      </div>
+      <div class="card-meta">Continental · European · 3.1 km away</div>
+      <div class="card-tags">
+        <span class="tag">Fine Dining</span>
+        <span class="tag">City View</span>
+        <span class="tag">Bar</span>
+      </div>
+      <div class="card-footer">
+        <div class="price">&#8377;2,200 <span>for two</span></div>
+        <button class="book-btn">Book Table</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-cuisine="Biryani" data-rating="4.4">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=500&q=80" alt="Biryani" />
+      <div class="card-badge">Kurla</div>
+      <div class="deal-badge">Combo Deal</div>
+    </div>
+    <div class="card-body">
+      <div class="card-row">
+        <div class="card-name">Dum Pukht House</div>
+        <div class="rating ok">&#9733; 4.4</div>
+      </div>
+      <div class="card-meta">Biryani · Mughlai · 1.8 km away</div>
+      <div class="card-tags">
+        <span class="tag">Delivery</span>
+        <span class="tag">Takeaway</span>
+      </div>
+      <div class="card-footer">
+        <div class="price">&#8377;600 <span>for two</span></div>
+        <button class="book-btn">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" data-cuisine="South Indian" data-rating="4.5">
+    <div class="card-img">
+      <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=500&q=80" alt="South Indian dosa" />
+      <div class="card-badge">Matunga</div>
+    </div>
+    <div class="card-body">
+      <div class="card-row">
+        <div class="card-name">Udupi Palace</div>
+        <div class="rating">&#9733; 4.5</div>
+      </div>
+      <div class="card-meta">South Indian · Udupi · 0.9 km away</div>
+      <div class="card-tags">
+        <span class="tag">Pure Veg</span>
+        <span class="tag">Breakfast</span>
+        <span class="tag">Budget</span>
+      </div>
+      <div class="card-footer">
+        <div class="price">&#8377;350 <span>for two</span></div>
+        <button class="book-btn outline">Order Now</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="section" style="padding-bottom:1rem">
+  <p class="section-title">Book via Your Favourite Platform</p>
+</div>
+<div class="platform-strip">
+  <div class="platform"><div class="p-dot" style="background:#E23744"></div>Zomato</div>
+  <div class="platform"><div class="p-dot" style="background:#FF6F00"></div>Swiggy Dineout</div>
+  <div class="platform"><div class="p-dot" style="background:#D4001A"></div>EazyDiner</div>
+  <div class="platform"><div class="p-dot" style="background:#00B16A"></div>MagicPin</div>
+  <div class="platform"><div class="p-dot" style="background:#1877F2"></div>Dineout</div>
+</div>
+
+<script>
+  let activeCuisine = 'All';
+  function setCuisine(el, name) {
+    activeCuisine = name;
+    document.querySelectorAll('.cuisine-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    filterCards();
+  }
+  function toggleFilter(el) {
+    el.classList.toggle('on');
+    filterCards();
+  }
+  function filterCards() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('#cardsGrid .card');
+    cards.forEach(card => {
+      const cuisine = card.dataset.cuisine;
+      const text = card.innerText.toLowerCase();
+      const cuisineOk = activeCuisine === 'All' || cuisine === activeCuisine;
+      const searchOk = !q || text.includes(q);
+      card.style.display = (cuisineOk && searchOk) ? '' : 'none';
+    });
+  }
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') filterCards();
+  });
+</script>
